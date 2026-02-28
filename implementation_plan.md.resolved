@@ -1,0 +1,46 @@
+# Implementation Plan
+
+## Goal Description
+Crear el prototipo (frontend) de una aplicación móvil de Transportes y Delivery usando React Native y Expo. La app constará de 5 pestañas principales (Inicio, Solicitar servicio, Ubicación, Método de pago, Perfil) con datos simulados y una interfaz moderna y estética. No habrá lógica backend ni persistencia por el momento.
+
+## Proposed Changes
+### Setup & Initial Configuration
+- **Directorio Base**: `C:\Users\USUARIO\.gemini\antigravity\scratch\TransportApp`
+- Inicializar nuevo proyecto de Expo con plantilla en blanco (`npx create-expo-app`).
+- Instalar dependencias clave: `@react-navigation/native`, `@react-navigation/bottom-tabs`, `react-native-safe-area-context`, `react-native-screens`, `react-native-maps`, e íconos de `@expo/vector-icons`.
+
+### Screens and Navigation
+#### [NEW] App.js
+- Configurar el contenedor de navegación principal y los proveedores de contexto necesarios.
+
+#### [NEW] src/navigation/TabNavigator.js
+- Implementar un `BottomTabNavigator` con iconos para las 5 pestañas: Inicio, Servicios, Ubicación, Pago, Perfil.
+
+### Pestañas Principales
+#### [NEW] src/screens/HomeScreen.js
+- Eslogan "RÁPIDO, SEGURO Y CONFIABLE".
+- Botón interactivo principal para iniciar servicio.
+
+#### [NEW] src/screens/ServiceScreen.js
+- Plantilla de cuadrícula con 4 botones/tarjetas: Transporte, Delivery, Encomienda, Compra.
+
+#### [NEW] src/screens/LocationScreen.js
+- Integración de `react-native-maps` para mostrar un mapa estético.
+- Inputs visuales superpuestos para ingresar direcciones "Desde" y "Hasta".
+
+#### [NEW] src/screens/PaymentScreen.js
+- Interfaz que muestre un monto a pagar simulado y formularios/tarjetas para método de pago.
+
+#### [NEW] src/screens/ProfileScreen.js
+- Diseño minimalista con Avatar del usuario.
+- Sala de logros con calificaciones y nivel de experiencia (XP) estilo gamificación.
+- Botones para editar perfil y añadir datos.
+
+## Verification Plan
+### Automated Tests / Local Run
+- Ejecutar `npx expo start` para asegurar que el proyecto compila y levanta el servidor de desarrollo sin problemas.
+### Manual Verification
+- Visualizar la aplicación a través de Expo en un dispositivo o emulador, verificando que:
+  - La navegación fluya correctamente usando las 5 pestañas de abajo.
+  - Los diseños se vean limpios, modernos y consistentes.
+  - Todos los elementos visuales (avatares, mapas, inputs, tarjetas) se rendericen sin arrojar errores.
